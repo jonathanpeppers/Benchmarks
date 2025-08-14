@@ -1,5 +1,7 @@
 # Benchmarks
 
-An empty `BenchmarkDotNet` project, mostly throwaway benchmarks.
+Run:
 
-Different branches have benchmarks for different thingies.
+```dotnetcli
+dotnet run -c Release -f net9.0 --runtimes net9.0 net10.0
+```
