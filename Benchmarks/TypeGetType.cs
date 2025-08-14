@@ -14,16 +14,16 @@ Intel Core i9-14900KF 3.20GHz, 1 CPU, 32 logical and 24 physical cores
   Job-NFJGQR : .NET 9.0.8 (9.0.825.36511), X64 RyuJIT AVX2
 
 
-| Method                 | Runtime   | Mean       | Error    | StdDev   | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
-|----------------------- |---------- |-----------:|---------:|---------:|------:|--------:|-------:|----------:|------------:|
-| Type_GetType_Self      | .NET 10.0 | 1,299.3 ns | 25.89 ns | 24.22 ns |  0.88 |    0.02 | 0.0248 |     472 B |        1.02 |
-| Type_GetType_Self      | .NET 9.0  | 1,468.7 ns | 19.38 ns | 25.87 ns |  1.00 |    0.02 | 0.0229 |     464 B |        1.00 |
-|                        |           |            |          |          |       |         |        |           |             |
-| Type_GetType_Guid      | .NET 10.0 |   503.4 ns |  9.10 ns |  7.11 ns |  0.83 |    0.02 | 0.0181 |     352 B |        1.02 |
-| Type_GetType_Guid      | .NET 9.0  |   608.5 ns |  9.83 ns |  8.21 ns |  1.00 |    0.02 | 0.0181 |     344 B |        1.00 |
-|                        |           |            |          |          |       |         |        |           |             |
-| Type_GetType_WebClient | .NET 10.0 |   499.9 ns |  5.59 ns |  4.36 ns |  0.79 |    0.01 | 0.0191 |     360 B |        1.02 |
-| Type_GetType_WebClient | .NET 9.0  |   633.2 ns |  8.84 ns |  8.27 ns |  1.00 |    0.02 | 0.0181 |     352 B |        1.00 |
+| Method                 | Runtime   | Mean     | Error   | StdDev  | Ratio | Gen0   | Allocated | Alloc Ratio |
+|----------------------- |---------- |---------:|--------:|--------:|------:|-------:|----------:|------------:|
+| Type_GetType_Self      | .NET 10.0 | 473.0 ns | 2.37 ns | 2.22 ns |  0.79 | 0.0186 |     352 B |        1.02 |
+| Type_GetType_Self      | .NET 9.0  | 601.5 ns | 4.86 ns | 4.54 ns |  1.00 | 0.0181 |     344 B |        1.00 |
+|                        |           |          |         |         |       |        |           |             |
+| Type_GetType_Guid      | .NET 10.0 | 518.8 ns | 5.11 ns | 4.78 ns |  0.83 | 0.0181 |     352 B |        1.02 |
+| Type_GetType_Guid      | .NET 9.0  | 623.2 ns | 4.43 ns | 4.15 ns |  1.00 | 0.0181 |     344 B |        1.00 |
+|                        |           |          |         |         |       |        |           |             |
+| Type_GetType_WebClient | .NET 10.0 | 509.2 ns | 7.77 ns | 7.27 ns |  0.81 | 0.0191 |     360 B |        1.02 |
+| Type_GetType_WebClient | .NET 9.0  | 625.6 ns | 3.68 ns | 3.44 ns |  1.00 | 0.0181 |     352 B |        1.00 |
 */
 
 [Orderer (SummaryOrderPolicy.FastestToSlowest)]
@@ -32,7 +32,7 @@ public class TypeGetType
 {
     [Benchmark]
     public void Type_GetType_Self () =>
-        Type.GetType ("Benchmarks.TypeGetType, Benchamarks");
+        Type.GetType ("Benchmarks.TypeGetType, Benchmarks");
 
     [Benchmark]
     public void Type_GetType_Guid () =>
